@@ -7,6 +7,7 @@ import { Projects } from './components/projects/Projects'
 import { Experience } from './components/experience/Experience'
 import { Achievements } from './components/achievements/Achievements'
 import { Contact } from './components/contact/Contact'
+import { PortfolioAssistant } from './components/PortfolioAssistant'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <PortfolioAssistant />
     </>
   )
 }

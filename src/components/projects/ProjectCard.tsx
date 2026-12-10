@@ -1,4 +1,4 @@
-import { ArrowUpRight, Maximize2 } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Maximize2 } from 'lucide-react'
 import type { Project } from '../../data/portfolio'
 import { cn } from '../../lib/cn'
 import { GitHubIcon } from '../ui/BrandIcons'
@@ -39,6 +39,8 @@ export function ProjectCard({ project, featured = false, onOpen }: ProjectCardPr
           />
         </button>
       )}
+
+      {!project.coverImage && <ArchitectureBanner layers={project.architecture.map((layer) => layer.label)} />}
 
       <div className={cn('flex flex-1 flex-col p-6', featured && 'lg:p-8')}>
         <div className="flex items-center justify-between gap-3">
@@ -101,5 +103,28 @@ export function ProjectCard({ project, featured = false, onOpen }: ProjectCardPr
         </div>
       </div>
     </GlassCard>
+  )
+}
+
+// Compact visual header for projects without screenshots, so text-only cards
+// match the height of screenshot cards in the grid.
+function ArchitectureBanner({ layers }: { layers: string[] }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative flex h-44 items-center overflow-hidden border-b border-border-subtle bg-[radial-gradient(ellipse_at_30%_20%,rgba(91,140,255,0.10),transparent_60%)] px-6"
+    >
+      <div className="absolute inset-0 bg-dot-grid opacity-40" />
+      <div className="relative flex flex-wrap items-center gap-x-1.5 gap-y-2">
+        {layers.map((label, i) => (
+          <span key={label} className="flex items-center gap-1.5">
+            <span className="rounded border border-border-subtle bg-surface/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+              {label}
+            </span>
+            {i < layers.length - 1 && <ChevronRight className="size-3 text-faint" />}
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }

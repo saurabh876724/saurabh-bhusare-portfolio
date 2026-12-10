@@ -22,7 +22,7 @@ export function Projects() {
         </Reveal>
         <div className="grid gap-4 md:grid-cols-2">
           {rest.map((project, i) => (
-            <Reveal key={project.id} delay={0.04 * i}>
+            <Reveal key={project.id} delay={0.04 * i} className="h-full">
               <ProjectCard project={project} onOpen={setSelected} />
             </Reveal>
           ))}

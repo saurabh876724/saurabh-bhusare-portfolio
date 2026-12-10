@@ -17,7 +17,7 @@ export function Section({ id, children, className, eyebrow, title, description, 
     <Tag
       id={id}
       aria-labelledby={title ? headingId : undefined}
-      className={cn('relative mx-auto w-full max-w-6xl px-6 py-20 sm:px-8 sm:py-28', className)}
+      className={cn('relative mx-auto w-full max-w-6xl scroll-mt-24 px-6 py-20 sm:px-8 sm:py-28', className)}
     >
       {(eyebrow || title || description) && (
         <header className="mb-12 max-w-2xl sm:mb-16">

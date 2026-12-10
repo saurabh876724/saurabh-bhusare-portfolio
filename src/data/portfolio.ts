@@ -36,6 +36,16 @@ export interface ProjectMetric {
   value: string
 }
 
+export interface GalleryImage {
+  src: string
+  label: string
+}
+
+export interface ArchitectureLayer {
+  label: string
+  nodes: string[]
+}
+
 export interface Project {
   id: string
   title: string
@@ -48,8 +58,10 @@ export interface Project {
   metrics: ProjectMetric[]
   githubUrl: string | null
   liveUrl: string | null
-  screenshots: string[]
+  gallery: GalleryImage[]
   coverImage: string | null
+  architecture: ArchitectureLayer[]
+  architectureNote: string
   role: string
   teamNote?: string
 }
@@ -171,12 +183,57 @@ export const skillGroups: SkillGroup[] = [
   { id: 'core', label: 'Languages & Core', skills: ['Python', 'SQL', 'TypeScript'] },
   {
     id: 'ai-ml',
-    label: 'AI / ML',
-    skills: ['PyTorch', 'OpenCV', 'YOLOv8 / YOLO11', 'Scikit-learn', 'Random Forest', 'XGBoost', 'Isolation Forest'],
+    label: 'AI / ML & Computer Vision',
+    skills: ['PyTorch', 'OpenCV', 'YOLOv8', 'YOLO11', 'Scikit-learn', 'Random Forest', 'XGBoost', 'Isolation Forest'],
   },
-  { id: 'genai', label: 'Generative AI', skills: ['LLMs', 'RAG', 'LangChain', 'Gemini API', 'ChromaDB'] },
-  { id: 'backend', label: 'Backend & Web', skills: ['FastAPI', 'REST APIs', 'WebSockets', 'JWT / RBAC', 'React'] },
+  {
+    id: 'genai',
+    label: 'Generative AI',
+    skills: ['LLMs', 'RAG', 'LangChain', 'Gemini API', 'ChromaDB', 'Function Calling'],
+  },
+  { id: 'backend', label: 'Backend & Web', skills: ['FastAPI', 'REST APIs', 'WebSockets', 'JWT', 'RBAC', 'React'] },
   { id: 'data-tools', label: 'Data & Tools', skills: ['Pandas', 'Matplotlib', 'Git', 'GitHub'] },
+]
+
+export const about = {
+  intro: [
+    "I'm an AI/ML engineering student focused on building practical intelligent systems. My interests span applied machine learning, computer vision, generative AI and Python backend development.",
+    'I enjoy taking ideas beyond experimentation - building complete systems that combine trained models, APIs, data pipelines and user-facing applications.',
+  ],
+} as const
+
+export interface FocusArea {
+  index: string
+  title: string
+  points: string[]
+  tools: string
+}
+
+export const focusAreas: FocusArea[] = [
+  {
+    index: '01',
+    title: 'Applied Machine Learning',
+    points: ['Predictive modelling', 'Classification', 'Model evaluation'],
+    tools: 'Scikit-learn · Random Forest · XGBoost',
+  },
+  {
+    index: '02',
+    title: 'Computer Vision',
+    points: ['Object detection', 'Image processing', 'Object tracking'],
+    tools: 'YOLO · OpenCV · PyTorch',
+  },
+  {
+    index: '03',
+    title: 'Generative AI & RAG',
+    points: ['LLM applications', 'Document-based retrieval', 'Function calling'],
+    tools: 'Gemini API · LangChain · ChromaDB',
+  },
+  {
+    index: '04',
+    title: 'Python Backend Engineering',
+    points: ['REST API development', 'Backend architecture', 'Real-time communication'],
+    tools: 'FastAPI · WebSockets · JWT',
+  },
 ]
 
 export const projects: Project[] = [
@@ -206,14 +263,21 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/saurabh876724/MechPulse-Genesis',
     liveUrl: null,
-    screenshots: [
-      '/images/mechpulse-overview.webp',
-      '/images/mechpulse-monitoring.webp',
-      '/images/mechpulse-alerts.webp',
-      '/images/mechpulse-assistant.webp',
-      '/images/mechpulse-maintenance.webp',
+    gallery: [
+      { src: '/images/mechpulse-overview.webp', label: 'Fleet overview' },
+      { src: '/images/mechpulse-monitoring.webp', label: 'Live sensor monitoring' },
+      { src: '/images/mechpulse-alerts.webp', label: 'Sentinel alerts' },
+      { src: '/images/mechpulse-assistant.webp', label: 'RAG maintenance assistant' },
+      { src: '/images/mechpulse-maintenance.webp', label: 'Maintenance recommendations' },
     ],
     coverImage: '/images/mechpulse-overview.webp',
+    architecture: [
+      { label: 'Data', nodes: ['AI4I 2020 dataset', 'Virtual machine simulator (7 sensor channels)'] },
+      { label: 'Machine learning', nodes: ['Random Forest / XGBoost failure prediction', 'Isolation Forest anomaly detection (Sentinel)'] },
+      { label: 'Backend', nodes: ['FastAPI REST API', 'SQLAlchemy + SQLite persistence', 'Gemini RAG assistant'] },
+      { label: 'Frontend', nodes: ['React + TypeScript dashboard', 'Alerts, maintenance and PDF reports'] },
+    ],
+    architectureNote: 'Simplified from the repository README. Failure prediction and anomaly detection are deliberately separate pipelines with separate feature spaces.',
     role: 'Individual project',
   },
   {
@@ -245,8 +309,15 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/saurabh876724/Smart-parking',
     liveUrl: null,
-    screenshots: ['/images/smart-parking-annotated-frame.webp'],
+    gallery: [{ src: '/images/smart-parking-annotated-frame.webp', label: 'Annotated lot frame - slot detection' }],
     coverImage: '/images/smart-parking-annotated-frame.webp',
+    architecture: [
+      { label: 'Perception', nodes: ['YOLO11s vehicles', 'ByteTrack identity', 'Velocity gate + slot assignment'] },
+      { label: 'Gate / ANPR', nodes: ['Plate detector + OCR', 'Gate-line crossings', 'Entry/exit sessions'] },
+      { label: 'Backend', nodes: ['FastAPI + JWT auth (4 roles)', 'SQLAlchemy + SQLite', '2 WebSocket channels'] },
+      { label: 'Frontend', nodes: ['React + TypeScript dashboard', 'Live slot map, sessions, revenue'] },
+    ],
+    architectureNote: 'Simplified from the repository README. The perception pipeline and the gate camera pipeline are independent.',
     role: 'Individual project',
   },
   {
@@ -269,8 +340,15 @@ export const projects: Project[] = [
     metrics: [],
     githubUrl: 'https://github.com/saurabh876724/NanoMed-AI-Oncology',
     liveUrl: null,
-    screenshots: [],
+    gallery: [],
     coverImage: null,
+    architecture: [
+      { label: 'AI', nodes: ['Gemini assistant (function calling)', 'PDF RAG over research papers', 'Random Forest / XGBoost workflows'] },
+      { label: 'Physics', nodes: ['BED / EQD2 calculations', 'NIST-based attenuation', 'Nanoparticle dose enhancement'] },
+      { label: 'Backend', nodes: ['FastAPI + MongoDB', 'JWT auth'] },
+      { label: 'Frontend', nodes: ['React + Vite', 'Oncology hub, dose lab, chatbot'] },
+    ],
+    architectureNote: 'Simplified from the repository README. No genuine UI screenshots are available on disk, so this labeled diagram stands in - it is not an application screenshot.',
     role: 'Team project - AI components built independently',
     teamNote: 'Part of a 7-member team (Bright Nova Tech Solutions); recognised with a BAMU Certificate of Appreciation for the team.',
   },
@@ -301,12 +379,18 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/saurabh876724/Garbage_Detection_Project',
     liveUrl: null,
-    screenshots: [
-      '/images/garbage-detection-image.webp',
-      '/images/garbage-history.webp',
-      '/images/garbage-analytics.webp',
+    gallery: [
+      { src: '/images/garbage-detection-image.webp', label: 'Image detection' },
+      { src: '/images/garbage-history.webp', label: 'Detection history' },
+      { src: '/images/garbage-analytics.webp', label: 'Analytics dashboard' },
     ],
     coverImage: '/images/garbage-analytics.webp',
+    architecture: [
+      { label: 'Perception', nodes: ['YOLOv8 10-class detector', 'OpenCV frames', 'ByteTrack counting'] },
+      { label: 'Application', nodes: ['PySide6 desktop dashboard', 'CLEAN / DIRTY / REVIEW status', 'Throttled alerts'] },
+      { label: 'Storage', nodes: ['SQLite history + aggregates', 'Evidence bundles (SHA-256)'] },
+    ],
+    architectureNote: 'Simplified from the repository README - a single-machine desktop application.',
     role: 'Individual project',
   },
   {
@@ -330,8 +414,15 @@ export const projects: Project[] = [
     metrics: [],
     githubUrl: null,
     liveUrl: null,
-    screenshots: [],
+    gallery: [],
     coverImage: null,
+    architecture: [
+      { label: 'Knowledge base', nodes: ['Curated markdown + project PDF'] },
+      { label: 'Ingestion', nodes: ['LangChain loaders + splitter', 'Embeddings → ChromaDB index'] },
+      { label: 'Runtime', nodes: ['Intent routing', 'Gemini grounded prompt', 'Session-scoped memory'] },
+      { label: 'Interface', nodes: ['Flask chat UI'] },
+    ],
+    architectureNote: 'Simplified from the local implementation (inspectable at runtime). No screenshots are available - this diagram is not an application screenshot.',
     role: 'Individual project',
   },
 ]

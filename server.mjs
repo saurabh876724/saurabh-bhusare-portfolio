@@ -7,6 +7,16 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
+
+// Load .env (Node >= 20.12 built-in, zero dependencies). Real environment variables win.
+const ENV_FILE = path.join(ROOT, '.env')
+if (existsSync(ENV_FILE)) {
+  try {
+    process.loadEnvFile(ENV_FILE)
+  } catch {
+    console.warn('Could not parse .env - continuing with environment variables only.')
+  }
+}
 const DIST = path.join(ROOT, 'dist')
 const KNOWLEDGE_FILE = path.join(ROOT, 'src', 'data', 'portfolio-knowledge.json')
 const PORT = Number(process.env.SERVER_PORT || process.env.PORT || 3000)

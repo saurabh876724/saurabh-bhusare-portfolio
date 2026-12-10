@@ -1,0 +1,6 @@
+node_modules
+dist
+previews
+*.log
+*.local
+.DS_Store

@@ -1,35 +1,31 @@
-import { personal, socials } from './data/portfolio'
+import { Navbar } from './components/layout/Navbar'
+import { Hero } from './components/hero/Hero'
 import { Section } from './components/ui/Section'
-import { GlassCard } from './components/ui/GlassCard'
-import { GradientText } from './components/ui/GradientText'
-import { MagneticButton } from './components/ui/MagneticButton'
-import { Reveal } from './components/ui/Reveal'
+import { navigation } from './data/portfolio'
 
-// Phase 2 shell: design-system preview only. Navbar, Hero and page sections arrive in later phases.
+const upcoming: Record<string, string> = {
+  about: 'Profile, focus areas and education - arriving in the next phase.',
+  skills: 'Grouped technical stack - arriving in the next phase.',
+  projects: 'Featured project showcase - arriving in the next phase.',
+  experience: 'Internship, achievements and certifications - arriving in the next phase.',
+  contact: 'Contact details and links - arriving in the next phase.',
+}
+
 export default function App() {
   return (
-    <main>
-      <Section id="foundation" eyebrow="Phase 2" title={personal.name} description={personal.role}>
-        <Reveal>
-          <GlassCard className="flex flex-col gap-6 p-8">
-            <p className="font-display text-2xl font-semibold tracking-tight">
-              Design system ready. <GradientText>AI/ML Engineer</GradientText> · Python Developer
-            </p>
-            <p className="max-w-xl text-sm leading-relaxed text-muted">
-              Inter for body text, Space Grotesk for display headings and JetBrains Mono for technical labels - on a
-              charcoal canvas with restrained blue accents.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <MagneticButton as="a" href={socials[0].href} target="_blank" rel="noreferrer">
-                GitHub
-              </MagneticButton>
-              <MagneticButton as="a" href={socials[2].href} variant="secondary">
-                Email
-              </MagneticButton>
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        {navigation.map((item) => (
+          <Section key={item.id} id={item.id} className="py-16 sm:py-20">
+            <div className="rounded-lg border border-dashed border-border-subtle px-6 py-10">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{item.label}</p>
+              <p className="mt-2 max-w-md text-sm text-muted">{upcoming[item.id]}</p>
             </div>
-          </GlassCard>
-        </Reveal>
-      </Section>
-    </main>
+          </Section>
+        ))}
+      </main>
+    </>
   )
 }

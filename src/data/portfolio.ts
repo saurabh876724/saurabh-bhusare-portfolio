@@ -110,8 +110,61 @@ export const navigation: NavItem[] = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'github', label: 'GitHub' },
   { id: 'contact', label: 'Contact' },
+]
+
+export const hero = {
+  availability: 'Open to 2027 AI/ML & Backend Roles',
+  intro:
+    'Building intelligent applications through Machine Learning, Computer Vision, Generative AI and scalable Python backends.',
+} as const
+
+/** Offline test metrics for MechPulse, sourced from the Phase 1 audit (see projects[0].metrics). */
+export const mechpulseModel = {
+  name: 'XGBoost',
+  rocAuc: '0.9729',
+  prAuc: '0.8144',
+} as const
+
+export interface TelemetryPreset {
+  id: 'nominal' | 'drift' | 'failure'
+  label: string
+  health: number
+  failureRisk: number
+  anomaly: string
+  tone: 'ok' | 'warn' | 'critical'
+  waveform: number[]
+}
+
+// Illustrative demo values only - these presets do not run the real models.
+export const telemetryPresets: TelemetryPreset[] = [
+  {
+    id: 'nominal',
+    label: 'Nominal',
+    health: 96,
+    failureRisk: 3,
+    anomaly: 'Normal',
+    tone: 'ok',
+    waveform: [30, 31, 29, 30, 32, 30, 29, 31, 30, 30, 31, 29, 30, 31, 30, 30],
+  },
+  {
+    id: 'drift',
+    label: 'Vibration Drift',
+    health: 71,
+    failureRisk: 22,
+    anomaly: 'Anomaly flagged',
+    tone: 'warn',
+    waveform: [30, 32, 31, 36, 33, 40, 35, 44, 38, 47, 41, 50, 44, 52, 46, 55],
+  },
+  {
+    id: 'failure',
+    label: 'Failure Risk',
+    health: 38,
+    failureRisk: 87,
+    anomaly: 'Critical anomaly',
+    tone: 'critical',
+    waveform: [32, 40, 36, 55, 42, 68, 50, 80, 58, 88, 52, 95, 62, 90, 70, 98],
+  },
 ]
 
 export const skillGroups: SkillGroup[] = [

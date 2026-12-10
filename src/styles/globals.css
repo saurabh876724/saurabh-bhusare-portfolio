@@ -41,6 +41,11 @@
   --duration-slow: 400ms;
 }
 
+@utility bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 @layer base {
   html {
     background-color: var(--color-background);

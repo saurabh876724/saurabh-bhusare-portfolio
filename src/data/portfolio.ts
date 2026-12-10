@@ -73,6 +73,7 @@ export interface Experience {
   period: string
   location: string | null
   bullets: string[]
+  tech: string[]
 }
 
 export interface Achievement {
@@ -86,7 +87,13 @@ export interface Certification {
   name: string
   issuer: string
   kind: 'certification' | 'course-completion'
+  verifyUrl?: string
 }
+
+export const contact = {
+  heading: "Let's Build Something Intelligent.",
+  copy: "I'm open to opportunities in Artificial Intelligence, Machine Learning, Python Backend Development and Generative AI. Feel free to reach out to discuss opportunities or engineering collaborations.",
+} as const
 
 export interface NavItem {
   id: string
@@ -439,6 +446,7 @@ export const experiences: Experience[] = [
       'Built and tested baseline machine-learning models in Python.',
       'Created Matplotlib visualizations that surfaced trends and insights for practical assignments.',
     ],
+    tech: ['Python', 'Pandas', 'Matplotlib', 'Scikit-learn', 'EDA'],
   },
 ]
 
@@ -461,12 +469,28 @@ export const achievements: Achievement[] = [
 ]
 
 export const certifications: Certification[] = [
-  { id: 'google-foundations', name: 'Foundations: Data, Data, Everywhere', issuer: 'Google (Coursera)', kind: 'certification' },
+  {
+    id: 'google-foundations',
+    name: 'Foundations: Data, Data, Everywhere',
+    issuer: 'Google · Coursera',
+    kind: 'certification',
+    verifyUrl: 'https://coursera.org/share/aaf5641080b13b5e94c663227fd027ab',
+  },
   { id: 'infosys-advanced-python', name: 'Advanced Python Programming', issuer: 'Infosys Springboard', kind: 'certification' },
   { id: 'infosys-explore-ml', name: 'Explore Machine Learning using Python', issuer: 'Infosys Springboard', kind: 'certification' },
   { id: 'nptel-deep-learning', name: 'Deep Learning', issuer: 'NPTEL', kind: 'certification' },
-  { id: 'aws-ai-practitioner-prep', name: 'AWS Certified AI Practitioner Exam Prep & AI Foundations', issuer: 'Udemy (YouAccel)', kind: 'course-completion' },
-  { id: 'aws-saa-prep', name: 'AWS Solutions Architect Associate 2026 Exam Prep', issuer: 'Udemy (Zeal Vora)', kind: 'course-completion' },
+  {
+    id: 'aws-ai-practitioner-prep',
+    name: 'AWS Certified AI Practitioner Exam Prep & AI Foundations',
+    issuer: 'Udemy · YouAccel',
+    kind: 'course-completion',
+  },
+  {
+    id: 'aws-saa-prep',
+    name: 'AWS Solutions Architect Associate 2026 Exam Prep',
+    issuer: 'Udemy · Zeal Vora',
+    kind: 'course-completion',
+  },
 ]
 
 export const githubProfile = {

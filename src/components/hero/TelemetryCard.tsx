@@ -106,7 +106,7 @@ export function TelemetryCard() {
         </svg>
       </div>
 
-      <div className="grid grid-cols-3 gap-px overflow-hidden border-y border-border-subtle bg-border-subtle">
+      <dl className="grid grid-cols-3 gap-px overflow-hidden border-y border-border-subtle bg-border-subtle">
         <Readout icon={<Gauge className="size-3.5" aria-hidden="true" />} label="Health Score">
           <AnimatedNumber value={preset.health} suffix="%" className={preset.health < 50 ? toneStyles.critical.text : undefined} />
         </Readout>
@@ -127,7 +127,7 @@ export function TelemetryCard() {
         <Readout icon={<Activity className="size-3.5" aria-hidden="true" />} label="Failure Risk">
           <AnimatedNumber value={preset.failureRisk} suffix="%" className={preset.failureRisk > 50 ? toneStyles.critical.text : undefined} />
         </Readout>
-      </div>
+      </dl>
 
       <div className="space-y-2 px-5 py-4">
         <p className="text-[11px] leading-relaxed text-faint">
